@@ -7,13 +7,9 @@
 *A spoiler-free methodology guide for multi-host intrusion investigation labs*
 
 ![Wazuh](https://img.shields.io/badge/SIEM-Wazuh-1a73e8?style=for-the-badge)
-
 ![Wireshark](https://img.shields.io/badge/Network-Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white)
-
 ![Sysmon](https://img.shields.io/badge/Endpoint-Sysmon-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-
 ![Linux](https://img.shields.io/badge/Host-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-
 ![MITRE](https://img.shields.io/badge/Framework-MITRE%20ATT%26CK-c0392b?style=for-the-badge)
 
 </div>
@@ -25,29 +21,17 @@
 ## 📑 Table of Contents
 
 1. [Mindset & Workflow](#-1-mindset--workflow)
-2. 
-3. [Your Toolkit](#-2-your-toolkit)
-4. 
-5. [Wazuh / DQL Hunting](#-3-wazuh--dql-hunting)
-6. 
-7. [Network Forensics — Wireshark](#-4-network-forensics--wireshark)
-8. 
-9. [Windows Endpoint Forensics](#-5-windows-endpoint-forensics)
-10. 
-11. [Linux Server Forensics](#-6-linux-server-forensics)
-12. 
-13. [Malicious Document Analysis](#-7-malicious-document-analysis)
-14. 
-15. [Executable (PE) Triage](#-8-executable-pe-triage)
-16. 
-17. [Threat Intel & OSINT](#-9-threat-intel--osint)
-18. 
-19. [MITRE ATT&CK Mapping](#-10-mitre-attck-mapping)
-20. 
-21. [Incident Response Lifecycle](#-11-incident-response-lifecycle)
-22. 
-23. [Traps That Cost Points](#-12-traps-that-cost-points)
-
+2. [Your Toolkit](#-2-your-toolkit)
+3. [Wazuh / DQL Hunting](#-3-wazuh--dql-hunting)
+4. [Network Forensics — Wireshark](#-4-network-forensics--wireshark)
+5. [Windows Endpoint Forensics](#-5-windows-endpoint-forensics)
+6. [Linux Server Forensics](#-6-linux-server-forensics)
+7. [Malicious Document Analysis](#-7-malicious-document-analysis)
+8. [Executable (PE) Triage](#-8-executable-pe-triage)
+9. [Threat Intel & OSINT](#-9-threat-intel--osint)
+10. [MITRE ATT&CK Mapping](#-10-mitre-attck-mapping)
+11. [Incident Response Lifecycle](#-11-incident-response-lifecycle)
+12. [Traps That Cost Points](#-12-traps-that-cost-points)
 ---
 
 ## 🧭 1. Mindset & Workflow
