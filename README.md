@@ -20,14 +20,6 @@
 > **No answers here.** This guide contains **no questions, answers, IOCs, IPs, filenames or flags** from any lab.
 > It teaches the *method*: where to look, which tool to use, and the traps that cost points.
 
-<div dir="rtl">
-
-### 🇸🇦 نبذة
-
-هذا الدليل مخصص لمن سيخوض اختبار تحقيق جنائي رقمي واستجابة للحوادث (DFIR) يتضمن عدة أجهزة (خادم ويب Linux، جهاز Windows، خادم ملفات، وحدة تحكم بالنطاق) مع أدلة من **Wazuh** و **PCAP** و **Sysmon** و **KAPE**.
-لا يحتوي على أي إجابات — فقط **المنهجية، الأدوات، والأخطاء الشائعة** التي يجب تجنبها.
-
-</div>
 
 ---
 
