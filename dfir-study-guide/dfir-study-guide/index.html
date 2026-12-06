@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DFIR Lab Field Guide</title>
+<meta name="description" content="Spoiler-free DFIR study guide: Wazuh, Wireshark, Sysmon, Linux forensics, maldoc & PE triage, MITRE ATT&CK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b14; --bg2:#0c1322; --card:#0f1829cc; --line:#1e2a44;
+    --text:#d7e1f2; --muted:#8a9bbd; --accent:#38e1ff; --accent2:#7c5cff;
+    --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --note:#60a5fa; --tip:#2dd4bf;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);line-height:1.65;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #123a6b55, transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, #4b2bd155, transparent 60%),
+      var(--bg);
+    min-height:100vh;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:40px 40px;
+  }
+  .hero{position:relative;padding:72px 24px 40px;text-align:center}
+  .hero .tag{display:inline-block;font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.2em;color:var(--accent);
+    border:1px solid #38e1ff55;padding:8px 14px;border-radius:999px;background:#38e1ff10}
+  .hero h1{font-size:clamp(34px,6vw,64px);margin:18px 0 8px;font-weight:800;letter-spacing:-.02em;
+    background:linear-gradient(90deg,#fff,var(--accent) 50%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);max-width:720px;margin:0 auto}
+  .layout{display:grid;grid-template-columns:260px 1fr;gap:28px;max-width:1280px;margin:0 auto;padding:0 24px 80px}
+  nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(10px)}
+  nav.toc h4{margin:0 0 10px;font:600 12px "JetBrains Mono",monospace;letter-spacing:.15em;color:var(--muted)}
+  nav.toc a{display:block;color:var(--text);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px;opacity:.8}
+  nav.toc a:hover,nav.toc a.active{background:#38e1ff14;color:var(--accent);opacity:1}
+  main{min-width:0}
+  #content{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px clamp(18px,4vw,48px);backdrop-filter:blur(10px)}
+  #content h1:first-child, #content > div:first-child{display:none}
+  #content h2{font-size:26px;margin:56px 0 16px;padding-top:8px;border-top:1px solid var(--line);scroll-margin-top:20px}
+  #content h2:first-of-type{margin-top:0;border-top:0}
+  #content h3{color:var(--accent);font-size:18px;margin:28px 0 10px}
+  a{color:var(--accent)}
+  code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:#1a2540;padding:2px 6px;border-radius:6px;color:#9be7ff}
+  pre{background:#060a12;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;position:relative}
+  pre code{background:none;padding:0;color:#cfe3ff}
+  .copy{position:absolute;top:8px;right:8px;font:600 11px Inter;background:#1a2540;color:var(--muted);border:1px solid var(--line);
+    border-radius:8px;padding:4px 10px;cursor:pointer}
+  .copy:hover{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px;display:block;overflow:auto}
+  th{text-align:left;background:#121d33;color:var(--accent);font-weight:600}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:hover td{background:#ffffff05}
+  blockquote{margin:18px 0;padding:14px 18px;border-left:4px solid var(--note);background:#60a5fa12;border-radius:0 12px 12px 0}
+  blockquote p{margin:4px 0}
+  .alert-title{font:700 12px "JetBrains Mono",monospace;letter-spacing:.12em;margin-bottom:4px}
+  blockquote.tip{border-color:var(--tip);background:#2dd4bf12} blockquote.tip .alert-title{color:var(--tip)}
+  blockquote.note{border-color:var(--note)} blockquote.note .alert-title{color:var(--note)}
+  blockquote.important{border-color:var(--accent2);background:#7c5cff14} blockquote.important .alert-title{color:#a78bfa}
+  blockquote.warning{border-color:var(--warn);background:#f59e0b12} blockquote.warning .alert-title{color:var(--warn)}
+  blockquote.caution{border-color:var(--bad);background:#ef444412} blockquote.caution .alert-title{color:var(--bad)}
+  hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+  [dir=rtl]{font-family:Tajawal,Inter,sans-serif;text-align:right;background:#38e1ff08;border:1px solid var(--line);border-radius:14px;padding:6px 20px}
+  .mermaid{background:#0a1020;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+  .badges img{height:26px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
+  .progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;z-index:9}
+  @media (max-width:900px){.layout{grid-template-columns:1fr} nav.toc{position:relative;max-height:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hero">
+  <span class="tag">// INCIDENT RESPONSE · THREAT HUNTING</span>
+  <h1>DFIR Lab Field Guide</h1>
+  <p>A spoiler-free methodology guide for multi-host intrusion investigations — where to look, which tool to use, and the traps that cost points.</p>
+  <div class="badges">
+    <img alt="Wazuh" src="https://img.shields.io/badge/SIEM-Wazuh-1a73e8?style=for-the-badge">
+    <img alt="Wireshark" src="https://img.shields.io/badge/Network-Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white">
+    <img alt="Sysmon" src="https://img.shields.io/badge/Endpoint-Sysmon-0078D4?style=for-the-badge&logo=windows&logoColor=white">
+    <img alt="Linux" src="https://img.shields.io/badge/Host-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black">
+    <img alt="MITRE" src="https://img.shields.io/badge/Framework-MITRE%20ATT%26CK-c0392b?style=for-the-badge">
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" id="toc"><h4>CONTENTS</h4></nav>
+  <main><article id="content">Loading…</article></main>
+</div>
+
+<footer>Made for learning · Investigate methodically, document everything, let the evidence decide 🕵️</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad:false, theme:"dark" });
+
+// Same algorithm GitHub uses, so README's internal links keep working
+const slug = s => s.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,"").replace(/\s/g,"-");
+
+async function render(){
+  let md;
+  try { md = await (await fetch("README.md", {cache:"no-cache"})).text(); }
+  catch(e){ document.getElementById("content").textContent = "Could not load README.md"; return; }
+
+  // GitHub alert syntax -> styled blockquotes
+  md = md.replace(/^> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*\n/gm, (_,t)=>`> <div class="alert-title" data-kind="${t.toLowerCase()}">${t}</div>\n`);
+
+  const renderer = new marked.Renderer();
+  renderer.code = (code, lang) => {
+    const text = typeof code === "object" ? code.text : code;
+    const l = typeof code === "object" ? code.lang : lang;
+    if (l === "mermaid") return `<div class="mermaid">${text}</div>`;
+    const esc = text.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+    return `<pre><button class="copy">Copy</button><code>${esc}</code></pre>`;
+  };
+  marked.setOptions({ renderer, gfm:true, breaks:false });
+
+  const el = document.getElementById("content");
+  el.innerHTML = marked.parse(md);
+
+  el.querySelectorAll("blockquote").forEach(b=>{
+    const t = b.querySelector(".alert-title"); if (t) b.classList.add(t.dataset.kind);
+  });
+
+  const toc = document.getElementById("toc");
+  el.querySelectorAll("h2").forEach(h=>{
+    h.id = slug(h.textContent);
+    const a = document.createElement("a"); a.href = "#"+h.id; a.textContent = h.textContent; toc.appendChild(a);
+  });
+
+  el.querySelectorAll(".copy").forEach(btn=>btn.addEventListener("click",()=>{
+    navigator.clipboard.writeText(btn.nextElementSibling.innerText);
+    btn.textContent="Copied ✓"; setTimeout(()=>btn.textContent="Copy",1400);
+  }));
+
+  await mermaid.run({ querySelector: ".mermaid" });
+
+  const heads=[...el.querySelectorAll("h2")], links=[...toc.querySelectorAll("a")];
+  addEventListener("scroll",()=>{
+    const h=document.documentElement; document.getElementById("progress").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+    let i=heads.findLastIndex(x=>x.getBoundingClientRect().top<120);
+    links.forEach((l,j)=>l.classList.toggle("active",j===i));
+  });
+}
+render();
+</script>
+</body>
+</html>
