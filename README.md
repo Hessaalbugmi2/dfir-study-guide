@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛡️ DFIR Lab Field Guide
+# DFIR Lab Field Guide
 
 ### Incident Response & Threat Hunting — Study Notes
 
@@ -423,6 +423,6 @@ flowchart LR
 
 ---
 
-*Made for learning. Investigate methodically, document everything, and let the evidence decide.* 🕵️
+*Made for learning. Investigate methodically, document everything, and let the evidence decide.* 
 
 </div>
