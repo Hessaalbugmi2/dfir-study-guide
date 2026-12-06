@@ -16,11 +16,6 @@
 
 ---
 
-> [!IMPORTANT]
-> **No answers here.** This guide contains **no questions, answers, IOCs, IPs, filenames or flags** from any lab.
-> It teaches the *method*: where to look, which tool to use, and the traps that cost points.
-
-
 ---
 
 ## 📑 Table of Contents
